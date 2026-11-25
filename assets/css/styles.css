@@ -2713,6 +2713,65 @@ textarea.input {
   text-align: center;
 }
 
+/* ---------- SEO-driven content helpers ---------- */
+/* Descriptive subtitle inside add-on <h1>s (keeps the wordmark as the visual lead). */
+.page-title-sub {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 0.9rem + 0.9vw, 1.45rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--text-muted);
+}
+
+/* Inline links inside bento card copy (home page). */
+.card-text a {
+  color: var(--heading);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 3px;
+}
+
+.card-text a:hover,
+.card-text a:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+/* Add-on screenshots */
+.shot-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  margin-top: 1rem;
+}
+
+@media (min-width: 52rem) {
+  .shot-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.shot {
+  margin: 0;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+}
+
+.shot figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
 /* ---------- Motion ---------- */
 .rise {
   animation: rise 0.9s var(--ease-out) both;
@@ -2742,13 +2801,11 @@ textarea.input {
   from {
     opacity: 0;
     transform: translateY(18px);
-    filter: blur(6px);
   }
 
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 

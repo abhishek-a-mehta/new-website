@@ -12,28 +12,29 @@
   -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Bulkyduce — Bulk user &amp; group management for Google Workspace</title>
-  <meta name="description" content="Bulkyduce is a Google Workspace add-on for bulk user, alias and group management directly inside Google Sheets.">
+  <title>Bulkyduce — Bulk User &amp; Group Admin in Google Sheets</title>
+  <meta name="description" content="Free Google Workspace add-on with 600K+ installs: bulk create, update, suspend and delete users, aliases, groups and group members directly in Google Sheets.">
   <link rel="canonical" href="https://mehtaabhishek.in/bulkyduce.html">
   <meta name="color-scheme" content="dark light">
   <meta name="theme-color" content="#fafafa">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Abhishek Mehta">
-  <meta property="og:title" content="Bulkyduce — Bulk user &amp; group management for Google Workspace">
-  <meta property="og:description" content="Bulkyduce is a Google Workspace add-on for bulk user, alias and group management directly inside Google Sheets.">
+  <meta property="og:title" content="Bulkyduce — Bulk User &amp; Group Admin in Google Sheets">
+  <meta property="og:description" content="Free Google Workspace add-on with 600K+ installs: bulk create, update, suspend and delete users, aliases, groups and group members directly in Google Sheets.">
   <meta property="og:url" content="https://mehtaabhishek.in/bulkyduce.html">
-  <meta property="og:image" content="https://mehtaabhishek.in/assets/img/og-image.png">
+  <meta property="og:image" content="https://mehtaabhishek.in/assets/img/og-bulkyduce.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Abhishek Mehta — Workspace Cloud Architect">
+  <meta property="og:image:alt" content="Bulkyduce — bulk user and group management for Google Workspace in Google Sheets">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
-  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/theme.js"></script>
+  <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
   <script src="assets/js/main.js" defer></script>
   <!--
     Structured data (schema.org JSON-LD) describing the add-on and the visible breadcrumb trail.
@@ -55,6 +56,10 @@
         "applicationSubCategory": "Google Workspace add-on",
         "operatingSystem": "Web",
         "installUrl": "https://workspace.google.com/marketplace/app/bulkyduce/862622165027",
+        "screenshot": [
+          "https://mehtaabhishek.in/assets/img/screenshots/bulkyduce-overview.webp",
+          "https://mehtaabhishek.in/assets/img/screenshots/bulkyduce-create-users.webp"
+        ],
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
@@ -128,14 +133,14 @@
           </ol>
         </nav>
         <div class="page-hero-inner">
-          <div class="detail-hero-head rise rise-1">
+          <div class="detail-hero-head">
             <span class="app-tile app-tile--lg"><svg class="icon icon-zap" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
             <div>
               <span class="eyebrow">Google Workspace add-on</span>
-              <h1 class="page-title" id="page-title"><span class="addon-wordmark text-gradient">Bulkyduce</span></h1>
+              <h1 class="page-title" id="page-title"><span class="addon-wordmark text-gradient">Bulkyduce</span><span class="sr-only"> — </span><span class="page-title-sub">Bulk User &amp; Group Management in Google Sheets</span></h1>
             </div>
           </div>
-          <p class="page-lead rise rise-2">The ultimate Google Workspace™ Add-on for bulk user and group management directly inside Google Sheets.</p>
+          <p class="page-lead">The ultimate Google Workspace™ Add-on for bulk user and group management directly inside Google Sheets.</p>
           <div class="meta-row rise rise-3">
             <span class="meta-chip"><svg class="icon icon-star icon-fill star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> <span class="num">4.5</span> rating</span>
             <span class="meta-chip"><svg class="icon icon-download" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg> <span class="num">600K+</span> installs</span>
@@ -162,6 +167,20 @@
             <li><svg class="icon icon-check-circle" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><span>Update Custom attributes of GCPW™ for Enhanced Desktop Security.</span></li>
           </ul>
         </article>
+
+        <section class="mt-lg" id="screenshots" aria-labelledby="screenshots-title">
+          <h2 class="subhead reveal" id="screenshots-title">See Bulkyduce in Google Sheets</h2>
+          <div class="shot-grid">
+            <figure class="shot">
+              <img src="assets/img/screenshots/bulkyduce-overview.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Bulkyduce overview: bulk actions for Google Workspace users, aliases, groups and group members, run from Google Sheets">
+              <figcaption>Users, aliases, groups and members — all from one Google Sheet.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/screenshots/bulkyduce-create-users.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Google Sheet with Full name, Primary email, Org unit and Status columns after running Extensions › Bulkyduce › Create users; every row shows Created">
+              <figcaption>Bulk-create users: fill in the sheet, then run <strong>Extensions › Bulkyduce › Create users</strong>.</figcaption>
+            </figure>
+          </div>
+        </section>
 
         <div class="grid-2">
           <article class="card reveal">

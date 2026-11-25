@@ -51,7 +51,12 @@
   var sidebar = document.getElementById('chat-sidebar');
   var sidebarOpenBtn = document.querySelector('[data-sidebar-open]');
   var backdrop = document.querySelector('.chat-backdrop');
-  var emptyTemplate = document.getElementById('empty-state-template');
+  /*
+   * The welcome state is rendered statically inside #chat-window (so crawlers
+   * index it). Keep a pristine copy to restore it for new or empty chats.
+   */
+  var initialEmpty = chatWindow ? chatWindow.querySelector('.empty-state') : null;
+  var emptyStateNode = initialEmpty ? initialEmpty.cloneNode(true) : null;
   if (!chatWindow || !composer || !input) {
     return;
   }
@@ -346,7 +351,11 @@
   }
 
   function showEmptyState() {
-    chatWindow.replaceChildren(emptyTemplate.content.cloneNode(true));
+    if (emptyStateNode) {
+      chatWindow.replaceChildren(emptyStateNode.cloneNode(true));
+    } else {
+      chatWindow.replaceChildren();
+    }
   }
 
   function removeEmptyState() {

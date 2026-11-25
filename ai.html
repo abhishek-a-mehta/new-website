@@ -22,23 +22,55 @@
   <meta property="og:title" content="Workspace Oracle — AI assistant for Google Workspace">
   <meta property="og:description" content="Ask complex GAM questions or request Apps Script workflows from an AI assistant calibrated for Google Workspace architecture.">
   <meta property="og:url" content="https://mehtaabhishek.in/ai.html">
-  <meta property="og:image" content="https://mehtaabhishek.in/assets/img/og-image.png">
+  <meta property="og:image" content="https://mehtaabhishek.in/assets/img/og-workspace-oracle.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Abhishek Mehta — Workspace Cloud Architect">
+  <meta property="og:image:alt" content="Workspace Oracle — AI assistant for GAM, Apps Script and Google Workspace architecture">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <script src="assets/js/theme.js"></script>
   <link rel="preload" href="assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
   <link rel="stylesheet" href="assets/css/ai.css">
-  <script src="assets/js/theme.js"></script>
   <script src="assets/js/main.js" defer></script>
   <script src="assets/vendor/marked-18.1.3.umd.js" defer></script>
   <script src="assets/vendor/purify-3.4.17.min.js" defer></script>
   <script src="assets/js/ai.js" defer></script>
+  <!--
+    Structured data (schema.org JSON-LD). Non-executable data block, so the CSP script-src rule
+    doesn't apply. Keep it in sync with the visible page content.
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://mehtaabhishek.in/ai.html#app",
+        "name": "Workspace Oracle",
+        "url": "https://mehtaabhishek.in/ai.html",
+        "description": "AI assistant for Google Workspace admins: GAM commands, Apps Script workflows, API integrations and security policies.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "browserRequirements": "Requires JavaScript",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@type": "Person", "@id": "https://mehtaabhishek.in/#person", "name": "Abhishek Mehta", "url": "https://mehtaabhishek.in/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://mehtaabhishek.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Workspace Oracle" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 
 <body class="app-page">
@@ -95,7 +127,19 @@
         </div>
       </header>
 
-      <div class="chat-window" id="chat-window" role="log" aria-live="polite" aria-busy="false" tabindex="0" aria-label="Conversation"></div>
+      <div class="chat-window" id="chat-window" role="log" aria-live="polite" aria-busy="false" tabindex="0" aria-label="Conversation">
+        <div class="empty-state">
+          <span class="empty-avatar"><svg class="icon icon-sparkles" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
+          <h2>Hello there! My name is AB.</h2>
+          <p>I am calibrated for Google Workspace architecture. Do you need assistance with an API integration, a GAM command, or a security policy today?</p>
+          <div class="suggestions">
+            <button class="suggestion" type="button" data-prompt="Give me a GAM command to list all suspended users in my domain."><svg class="icon icon-terminal" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg><span>GAM: list all suspended users</span></button>
+            <button class="suggestion" type="button" data-prompt="Write an Apps Script that emails users who are close to their storage quota."><svg class="icon icon-workflow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg><span>Apps Script: storage quota alerts</span></button>
+            <button class="suggestion" type="button" data-prompt="How do I set up Client-Side Encryption in Google Workspace?"><svg class="icon icon-lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Set up Client-Side Encryption</span></button>
+            <button class="suggestion" type="button" data-prompt="What are the best practices for Google Vault retention rules?"><svg class="icon icon-shield-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Google Vault retention best practices</span></button>
+          </div>
+        </div>
+      </div>
 
       <form class="composer" id="composer" autocomplete="off" novalidate>
         <div class="composer-box">
@@ -112,19 +156,6 @@
     </section>
   </main>
 
-  <template id="empty-state-template">
-    <div class="empty-state">
-      <span class="empty-avatar"><svg class="icon icon-sparkles" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
-      <h2>Hello there! My name is AB.</h2>
-      <p>I am calibrated for Google Workspace architecture. Do you need assistance with an API integration, a GAM command, or a security policy today?</p>
-      <div class="suggestions">
-        <button class="suggestion" type="button" data-prompt="Give me a GAM command to list all suspended users in my domain."><svg class="icon icon-terminal" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 17 6-6-6-6"/><path d="M12 19h8"/></svg><span>GAM: list all suspended users</span></button>
-        <button class="suggestion" type="button" data-prompt="Write an Apps Script that emails users who are close to their storage quota."><svg class="icon icon-workflow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/></svg><span>Apps Script: storage quota alerts</span></button>
-        <button class="suggestion" type="button" data-prompt="How do I set up Client-Side Encryption in Google Workspace?"><svg class="icon icon-lock" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Set up Client-Side Encryption</span></button>
-        <button class="suggestion" type="button" data-prompt="What are the best practices for Google Vault retention rules?"><svg class="icon icon-shield-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><span>Google Vault retention best practices</span></button>
-      </div>
-    </div>
-  </template>
 </body>
 
 </html>
