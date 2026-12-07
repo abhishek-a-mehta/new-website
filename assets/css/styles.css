@@ -2912,6 +2912,16 @@ textarea.input {
   opacity: 0.55;
 }
 
+.read-count-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.read-count-wrap[hidden] {
+  display: none;
+}
+
 .post-card-title {
   font-size: clamp(1.2rem, 1.08rem + 0.5vw, 1.48rem);
   line-height: 1.28;
