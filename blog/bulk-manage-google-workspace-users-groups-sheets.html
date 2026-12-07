@@ -9,7 +9,7 @@
     Security: strict CSP via <meta> because GitHub Pages cannot send custom HTTP headers.
     TODO(security): frame-ancestors / X-Frame-Options can only be sent as HTTP headers (see index.html).
   -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://workspace-ai-backend.onrender.com; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>How to Bulk Manage Google Workspace Users, Aliases &amp; Groups in Google Sheets — Abhishek Mehta</title>
   <meta name="description" content="A practical admin guide to bulk creating, updating, and auditing Google Workspace users, aliases, and groups directly from Google Sheets without CSV errors.">
@@ -174,6 +174,7 @@
 
             <span class="post-meta-dot" aria-hidden="true">&middot;</span>
             <span>5 min read</span>
+            <span class="read-count-wrap" data-read-counter="bulk-manage-google-workspace-users-groups-sheets" hidden><span class="post-meta-dot" aria-hidden="true">&middot;</span> <span data-read-value></span></span>
             <button class="btn btn-secondary btn-sm article-share" type="button" data-copy="https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html" data-copy-message="Article link copied"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Copy link</button>
           </div>
         </div>
@@ -270,6 +271,7 @@
                 <time datetime="2026-12-07">Dec 7, 2026</time>
                 <span class="post-meta-dot" aria-hidden="true">&middot;</span>
                 <span>4 min read</span>
+                <span class="read-count-wrap" data-read-count="replace-paid-workspace-automation-apps-script" hidden><span class="post-meta-dot" aria-hidden="true">&middot;</span> <span data-read-value></span></span>
               </div>
             </div>
             <h3 class="post-card-title"><a href="replace-paid-workspace-automation-apps-script.html">Replacing Paid Google Workspace Automation Tools with Apps Script</a></h3>
