@@ -265,6 +265,166 @@
     });
   });
 
+  /* ---------- Blog read counter (Render backend + Upstash Redis) ---------- */
+  (function initReadCounter() {
+    var activeEl = document.querySelector('[data-read-counter]');
+    var cardEls = Array.prototype.slice.call(document.querySelectorAll('[data-read-count]'));
+    if ((!activeEl && !cardEls.length) || typeof window.fetch !== 'function') {
+      return;
+    }
+
+    var ENDPOINT = 'https://workspace-ai-backend.onrender.com/api/reads';
+    var SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+    var READ_DELAY_MS = 5000;
+    var numFmt = typeof Intl !== 'undefined' && Intl.NumberFormat ? new Intl.NumberFormat('en-US') : null;
+
+    function formatReads(n) {
+      var label = numFmt ? numFmt.format(n) : String(n);
+      return label + (n === 1 ? ' read' : ' reads');
+    }
+
+    function renderCount(el, count) {
+      if (!el || typeof count !== 'number' || !isFinite(count) || count < 1) {
+        return;
+      }
+      var valEl = el.querySelector('[data-read-value]');
+      if (valEl) {
+        valEl.textContent = formatReads(Math.floor(count));
+        el.hidden = false;
+      }
+    }
+
+    var slugSet = new Set();
+    var activeSlug = activeEl ? (activeEl.getAttribute('data-read-counter') || '').trim() : '';
+    if (activeSlug && SLUG_RE.test(activeSlug)) {
+      slugSet.add(activeSlug);
+    } else {
+      activeSlug = '';
+    }
+
+    cardEls.forEach(function (el) {
+      var s = (el.getAttribute('data-read-count') || '').trim();
+      if (s && SLUG_RE.test(s)) {
+        slugSet.add(s);
+      }
+    });
+
+    if (!slugSet.size) {
+      return;
+    }
+
+    // 1. Fetch current counts in a single batch GET request.
+    var queryUrl = ENDPOINT + '?slugs=' + encodeURIComponent(Array.from(slugSet).join(','));
+    window.fetch(queryUrl, { method: 'GET', credentials: 'omit' })
+      .then(function (res) {
+        return res.ok ? res.json() : null;
+      })
+      .then(function (data) {
+        if (!data || !data.ok || !data.counts) {
+          return;
+        }
+        if (activeSlug && typeof data.counts[activeSlug] === 'number') {
+          renderCount(activeEl, data.counts[activeSlug]);
+        }
+        cardEls.forEach(function (el) {
+          var s = (el.getAttribute('data-read-count') || '').trim();
+          if (s && typeof data.counts[s] === 'number') {
+            renderCount(el, data.counts[s]);
+          }
+        });
+      })
+      .catch(function () {
+        /* Backend sleeping or offline — keep count hidden cleanly. */
+      });
+
+    // 2. On an article page, count once per browser session after 5 visible seconds.
+    if (!activeSlug) {
+      return;
+    }
+
+    var storageKey = 'am_read:' + activeSlug;
+    var alreadyCounted = false;
+    try {
+      alreadyCounted = window.sessionStorage.getItem(storageKey) === '1';
+    } catch (e) {
+      alreadyCounted = false;
+    }
+    if (alreadyCounted) {
+      return;
+    }
+
+    var elapsedMs = 0;
+    var visibleSince = document.visibilityState === 'visible' ? Date.now() : null;
+    var timerId = null;
+    var sent = false;
+
+    function recordRead() {
+      if (sent) {
+        return;
+      }
+      sent = true;
+      document.removeEventListener('visibilitychange', onVisibility);
+      try {
+        window.sessionStorage.setItem(storageKey, '1');
+      } catch (e) {
+        /* Storage unavailable — still record once for this page view. */
+      }
+      window.fetch(ENDPOINT, {
+        method: 'POST',
+        credentials: 'omit',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug: activeSlug }),
+        keepalive: true,
+      })
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (data) {
+          if (data && data.ok && typeof data.reads === 'number') {
+            renderCount(activeEl, data.reads);
+          }
+        })
+        .catch(function () {
+          /* Ignore transient failures cleanly. */
+        });
+    }
+
+    function schedule() {
+      if (sent || timerId !== null || visibleSince === null) {
+        return;
+      }
+      var remaining = Math.max(0, READ_DELAY_MS - elapsedMs);
+      timerId = window.setTimeout(function () {
+        timerId = null;
+        if (document.visibilityState === 'visible') {
+          recordRead();
+        }
+      }, remaining);
+    }
+
+    function onVisibility() {
+      if (sent) {
+        return;
+      }
+      if (document.visibilityState === 'visible') {
+        visibleSince = Date.now();
+        schedule();
+      } else {
+        if (visibleSince !== null) {
+          elapsedMs += Date.now() - visibleSince;
+          visibleSince = null;
+        }
+        if (timerId !== null) {
+          window.clearTimeout(timerId);
+          timerId = null;
+        }
+      }
+    }
+
+    document.addEventListener('visibilitychange', onVisibility);
+    schedule();
+  })();
+
   /* ---------- Table of contents scrollspy ---------- */
   var toc = document.querySelector('[data-toc]');
   if (toc && 'IntersectionObserver' in window) {
