@@ -219,6 +219,52 @@
     });
   });
 
+  document.querySelectorAll('[data-copy-code]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var block = btn.closest('.code-block');
+      var codeEl = block && block.querySelector('code');
+      var value = codeEl ? codeEl.textContent || '' : '';
+      if (!value) {
+        return;
+      }
+      copyText(value).then(function () {
+        toast('Code copied');
+      }, function () {
+        toast('Couldn’t copy — please copy it manually');
+      });
+    });
+  });
+
+  /* ---------- Blog category filter ---------- */
+  document.querySelectorAll('[data-blog-filters]').forEach(function (bar) {
+    var buttons = Array.prototype.slice.call(bar.querySelectorAll('[data-filter]'));
+    var list = document.querySelector('[data-blog-list]');
+    var empty = document.querySelector('[data-blog-empty]');
+    if (!list || !buttons.length) {
+      return;
+    }
+    var cards = Array.prototype.slice.call(list.querySelectorAll('[data-category]'));
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var target = btn.getAttribute('data-filter') || 'all';
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        var shown = 0;
+        cards.forEach(function (card) {
+          var match = target === 'all' || card.getAttribute('data-category') === target;
+          card.hidden = !match;
+          if (match) {
+            shown += 1;
+          }
+        });
+        if (empty) {
+          empty.hidden = shown > 0;
+        }
+      });
+    });
+  });
+
   /* ---------- Table of contents scrollspy ---------- */
   var toc = document.querySelector('[data-toc]');
   if (toc && 'IntersectionObserver' in window) {

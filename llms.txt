@@ -23,6 +23,14 @@ Key facts:
 - [User Info](https://mehtaabhishek.in/user_info.html): Download Google Workspace users into Google Sheets in two clicks, with all organizational fields or only the essentials, and list license assignments for all users. 24K+ installs, rated 4.5. [Install from the Marketplace](https://workspace.google.com/marketplace/app/user_info/331367634987)
 - [Resource Manager](https://mehtaabhishek.in/resource_manager.html): Manage Google Calendar resources from Google Sheets: list and create buildings, resources and features; update and bulk-delete buildings and resources; add features to resources. 10K+ installs. [Install from the Marketplace](https://workspace.google.com/marketplace/app/resource_manager/995689811803)
 
+## Blog
+
+<!-- BLOG:LLMS:START -->
+- [Blog](https://mehtaabhishek.in/blog/): Articles on Google Workspace administration, Apps Script automation, enterprise security, and migrations
+- [How to Bulk Manage Google Workspace Users, Aliases & Groups in Google Sheets](https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html): A practical admin guide to bulk creating, updating, and auditing Google Workspace users, aliases, and groups directly from Google Sheets without CSV errors.
+- [Replacing Paid Google Workspace Automation Tools with Apps Script](https://mehtaabhishek.in/blog/replace-paid-workspace-automation-apps-script.html): An enterprise architect's playbook for replacing third-party Workspace automation tools with Google Apps Script, Admin SDK, and Gmail APIs at scale.
+<!-- BLOG:LLMS:END -->
+
 ## Help and policies
 
 - [Support and FAQ](https://mehtaabhishek.in/support.html): Setup guides, FAQ and support email (abhishekmehta110@gmail.com)

@@ -8,7 +8,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mehtaabhishek.in/</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
   <url>
     <loc>https://mehtaabhishek.in/addons.html</loc>
@@ -48,4 +48,20 @@
     <loc>https://mehtaabhishek.in/terms.html</loc>
     <lastmod>2026-11-06</lastmod>
   </url>
+  <!-- BLOG:SITEMAP:START -->
+  <url>
+    <loc>https://mehtaabhishek.in/blog/</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://mehtaabhishek.in/assets/img/og-blog-bulk-manage-google-workspace-users-groups-sheets.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://mehtaabhishek.in/blog/replace-paid-workspace-automation-apps-script.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://mehtaabhishek.in/assets/img/og-blog-replace-paid-workspace-automation-apps-script.png</image:loc></image:image>
+  </url>
+  <!-- BLOG:SITEMAP:END -->
 </urlset>

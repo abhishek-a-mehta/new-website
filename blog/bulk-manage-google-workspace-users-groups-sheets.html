@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--
+    Generated from _posts/bulk-manage-google-workspace-users-groups-sheets.md by _blog/build.mjs.
+    Security: strict CSP via <meta> because GitHub Pages cannot send custom HTTP headers.
+    TODO(security): frame-ancestors / X-Frame-Options can only be sent as HTTP headers (see index.html).
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>How to Bulk Manage Google Workspace Users, Aliases &amp; Groups in Google Sheets — Abhishek Mehta</title>
+  <meta name="description" content="A practical admin guide to bulk creating, updating, and auditing Google Workspace users, aliases, and groups directly from Google Sheets without CSV errors.">
+  <meta name="author" content="Abhishek Mehta">
+  <link rel="canonical" href="https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html">
+  <link rel="alternate" type="application/rss+xml" title="Abhishek Mehta — Blog" href="https://mehtaabhishek.in/feed.xml">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#fafafa">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Abhishek Mehta">
+  <meta property="og:title" content="How to Bulk Manage Google Workspace Users, Aliases &amp; Groups in Google Sheets">
+  <meta property="og:description" content="A practical admin guide to bulk creating, updating, and auditing Google Workspace users, aliases, and groups directly from Google Sheets without CSV errors.">
+  <meta property="og:url" content="https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html">
+  <meta property="og:image" content="https://mehtaabhishek.in/assets/img/og-blog-bulk-manage-google-workspace-users-groups-sheets.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="How to Bulk Manage Google Workspace Users, Aliases &amp; Groups in Google Sheets — Abhishek Mehta">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="https://mehtaabhishek.in/">
+  <meta property="article:section" content="Google Workspace Admin">
+  <meta property="article:tag" content="Google Workspace">
+  <meta property="article:tag" content="Google Sheets">
+  <meta property="article:tag" content="Admin Console">
+  <meta property="article:tag" content="Bulkyduce">
+  <meta property="article:tag" content="Bulk Management">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="32x32">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <script src="../assets/js/theme.js"></script>
+  <link rel="preload" href="../assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script src="../assets/js/main.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html#article",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html"
+      },
+      "isPartOf": {
+        "@id": "https://mehtaabhishek.in/blog/#blog"
+      },
+      "headline": "How to Bulk Manage Google Workspace Users, Aliases & Groups in Google Sheets",
+      "description": "A practical admin guide to bulk creating, updating, and auditing Google Workspace users, aliases, and groups directly from Google Sheets without CSV errors.",
+      "image": [
+        "https://mehtaabhishek.in/assets/img/og-blog-bulk-manage-google-workspace-users-groups-sheets.png"
+      ],
+      "datePublished": "2026-12-07",
+      "dateModified": "2026-12-07",
+      "inLanguage": "en",
+      "articleSection": "Google Workspace Admin",
+      "keywords": [
+        "Google Workspace",
+        "Google Sheets",
+        "Admin Console",
+        "Bulkyduce",
+        "Bulk Management"
+      ],
+      "wordCount": 1036,
+      "author": {
+        "@type": "Person",
+        "@id": "https://mehtaabhishek.in/#person",
+        "name": "Abhishek Mehta",
+        "url": "https://mehtaabhishek.in/",
+        "jobTitle": "Workspace Cloud Architect"
+      },
+      "publisher": {
+        "@id": "https://mehtaabhishek.in/#person"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://mehtaabhishek.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://mehtaabhishek.in/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "How to Bulk Manage Google Workspace Users, Aliases & Groups in Google Sheets"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-header>
+    <div class="nav-shell">
+      <a class="brand" href="../" aria-label="Abhishek Mehta — home">AM<span class="brand-dot">.</span></a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Home</a>
+        <a href="../addons.html">Add-ons</a>
+        <a href="./">Blog</a>
+        <a href="../ai.html">AI Assistant</a>
+        <a href="../support.html">Support</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme"><svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></button>
+        <a class="btn btn-primary btn-sm nav-cta" href="../#contact">Get in touch</a>
+        <button class="icon-btn nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="icon icon-menu" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg><svg class="icon icon-close" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav aria-label="Mobile">
+        <a href="../">Home <svg class="icon icon-chevron-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="../addons.html">Add-ons <svg class="icon icon-chevron-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="./">Blog <svg class="icon icon-chevron-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="../ai.html">AI Assistant <svg class="icon icon-chevron-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a href="../support.html">Support <svg class="icon icon-chevron-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 18 6-6-6-6"/></svg></a>
+        <a class="btn btn-primary btn-lg btn-block" href="../#contact">Get in touch <svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="article-title">
+      <div class="bg-layer" aria-hidden="true">
+        <div class="dot-grid"></div>
+        <div class="aurora"></div>
+      </div>
+      <div class="container">
+        <div class="article-hero-inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="../">Home</a></li>
+              <li><a href="./">Blog</a></li>
+              <li aria-current="page">Google Workspace Admin</li>
+            </ol>
+          </nav>
+          <span class="post-category">Google Workspace Admin</span>
+          <h1 class="article-title" id="article-title">How to Bulk Manage Google Workspace Users, Aliases &amp; Groups in Google Sheets</h1>
+          <p class="article-lead">A practical admin guide to bulk creating, updating, and auditing Google Workspace users, aliases, and groups directly from Google Sheets without CSV errors.</p>
+          <div class="article-byline">
+            <a class="article-author-link" href="../">
+              <span class="author-avatar" aria-hidden="true">AM</span>
+              <span>Abhishek Mehta</span>
+            </a>
+            <span class="post-meta-dot" aria-hidden="true">&middot;</span>
+            <time datetime="2026-12-07">Dec 7, 2026</time>
+
+            <span class="post-meta-dot" aria-hidden="true">&middot;</span>
+            <span>5 min read</span>
+            <button class="btn btn-secondary btn-sm article-share" type="button" data-copy="https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html" data-copy-message="Article link copied"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg> Copy link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight section--flush-top">
+      <div class="container legal-layout">
+        <aside class="legal-toc">
+          <nav aria-label="On this page" data-toc>
+            <p class="toc-title">On this page</p>
+            <ol class="toc-list">
+              <li><a href="#why-admin-console-csv-uploads-slow-down-workspace-teams">Why Admin Console CSV uploads slow down Workspace teams</a></li>
+              <li><a href="#choosing-the-right-bulk-workflow-csv-vs-gam-vs-sheets-add-ons">Choosing the right bulk workflow: CSV vs. GAM vs. Sheets add-ons</a></li>
+              <li><a href="#a-safe-4-step-pattern-for-bulk-user-group-operations">A safe 4-step pattern for bulk user &amp; group operations</a></li>
+              <li><a href="#security-checklist-before-installing-any-sheets-add-on">Security checklist before installing any Sheets add-on</a></li>
+              <li><a href="#summary">Summary</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <article class="article-body">
+          <div class="prose">
+<h2 id="why-admin-console-csv-uploads-slow-down-workspace-teams">Why Admin Console CSV uploads slow down Workspace teams</h2>
+<p>Every Google Workspace administrator eventually hits the wall with Admin Console CSV uploads. Adding five users by hand is painless, but onboarding a 300-person cohort, reorganizing organizational units, or cleaning up stale email aliases turns into a fragile loop of downloading templates, fixing hidden formatting issues, and re-uploading spreadsheets.</p>
+<p>Common points of friction with manual CSV workflows include:</p>
+<ul><li><strong>Strict column headers and silent formatting bugs</strong>: A trailing space in an organizational unit path or an auto-formatted date column in Excel can reject an entire batch.</li><li><strong>No pre-flight duplicate checks</strong>: Discovering halfway through an import that twenty primary addresses or aliases already exist forces you to reconcile partial runs manually.</li><li><strong>Separate workflows for users, aliases, and groups</strong>: Provisioning a new hire often touches their account, an alias, and three Google Groups — which means juggling multiple CSV templates and Admin Console screens.</li><li><strong>Limited per-row feedback</strong>: When a batch fails, tracing exactly which rows succeeded and which rows threw an API error takes longer than the change itself.</li></ul>
+<aside class="callout callout--tip" role="note"><p class="callout-title">TIP</p><p>If your HR or IT intake data already lives in Google Sheets, keeping the entire admin lifecycle inside Sheets removes the export-edit-upload cycle completely and gives you a live audit log right next to every row.</p></aside>
+<h2 id="choosing-the-right-bulk-workflow-csv-vs-gam-vs-sheets-add-ons">Choosing the right bulk workflow: CSV vs. GAM vs. Sheets add-ons</h2>
+<p>There is no single tool for every Google Workspace admin task. Picking the right one depends on how often the task runs and who needs to execute it.</p>
+<div class="table-wrap"><table><thead><tr><th>Workflow</th><th>Best for</th><th>Trade-offs</th></tr></thead><tbody><tr><td><strong>Admin Console CSV</strong></td><td>Occasional one-off user creation with basic fields</td><td>Fragile formatting; no alias/group batching in one place</td></tr><tr><td><strong>GAM (CLI)</strong></td><td>Power-user scripting, scheduled jobs, complex queries</td><td>Requires local CLI setup, OAuth project setup, and terminal comfort</td></tr><tr><td><strong>Google Sheets add-ons</strong></td><td>Repeatable IT &amp; HR operations with row-by-row visibility</td><td>Runs inside browser session; ideal for interactive batches</td></tr><tr><td><strong>Apps Script / Admin SDK</strong></td><td>Custom, event-driven enterprise automation</td><td>Requires initial engineering and quota-aware error handling</td></tr></tbody></table></div>
+<p>If you want the speed of the Admin SDK Directory API without maintaining a local CLI environment, a Google Sheets add-on lets your helpdesk and operations teams run standardized templates with their own Google Workspace admin permissions.</p>
+<h2 id="a-safe-4-step-pattern-for-bulk-user-group-operations">A safe 4-step pattern for bulk user &amp; group operations</h2>
+<p>Whether you run changes through <a href="../bulkyduce.html">Bulkyduce</a>, a custom Apps Script, or GAM, following a consistent four-step workflow prevents almost all production directory mistakes.</p>
+<h3 id="1-start-from-a-live-directory-export">1. Start from a live directory export</h3>
+<p>Never build an update sheet from memory or last quarter&#39;s HR spreadsheet. Export the current state of your directory first so every <code>Primary Email</code>, <code>Org Unit Path</code>, and status reflects reality.</p>
+<ul><li>For full user and group lifecycle work, run a live download in <a href="../bulkyduce.html">Bulkyduce</a>.</li><li>If you only need a clean directory snapshot or a license assignment audit across your domain, <a href="../user_info.html">User Info</a> pulls essential or full organizational fields into Google Sheets in two clicks.</li></ul>
+<h3 id="2-validate-duplicates-and-ou-paths-before-writing">2. Validate duplicates and OU paths before writing</h3>
+<p>Before creating accounts or aliases, run a duplicate check against existing users and aliases. Pay special attention to:</p>
+<ul><li><strong>Existing aliases and group addresses</strong>: Google Workspace shares one namespace across primary user emails, user aliases, and Google Groups. A new user cannot claim an address that already belongs to a group or an alias.</li><li><strong>Organizational Unit paths</strong>: Always include the leading slash (for example, <code>/Engineering/Platform</code>), and confirm the OU exists before assigning users to it.</li><li><strong>Password and sign-in policies</strong>: Enforce strong temporary passwords and require a password change on first sign-in for newly provisioned accounts.</li></ul>
+<h3 id="3-run-in-controlled-batches-and-inspect-per-row-status">3. Run in controlled batches and inspect per-row status</h3>
+<p>When updating hundreds or thousands of users, test your sheet structure on a small pilot group of 5–10 test accounts first. Verify the result in the Admin Console, then process the remaining rows.</p>
+<p>Look for a clear <strong>Status</strong> column written back to each row (<code>Created</code>, <code>Updated</code>, or the exact Directory API error message). That way, if three rows fail because of a typo in an OU name, you fix only those three rows and re-run instead of re-processing the whole domain.</p>
+<h3 id="4-keep-calendar-resources-and-groups-in-sync">4. Keep calendar resources and groups in sync</h3>
+<p>Directory hygiene goes beyond user accounts. Onboarding and office expansions usually require updating Google Groups memberships, GCPW custom attributes, and Google Calendar meeting rooms.</p>
+<ul><li>Use <a href="../bulkyduce.html">Bulkyduce</a> to export, create, update, and delete Google Groups, manage group members in bulk, and update GCPW custom attributes.</li><li>Use <a href="../resource_manager.html">Resource Manager</a> to list, create, update, and bulk-delete Calendar buildings, meeting rooms, and room features directly from Google Sheets.</li></ul>
+<h2 id="security-checklist-before-installing-any-sheets-add-on">Security checklist before installing any Sheets add-on</h2>
+<p>Because Workspace administration touches sensitive directory data, review any Marketplace tool before granting admin OAuth scopes:</p>
+<ol><li><strong>Data residency and collection</strong>: Confirm the add-on writes results only to your own Google Sheet and does not ship directory records to third-party servers. You can read how my add-ons handle OAuth and zero data collection in the <a href="../privacy.html">Privacy Policy</a>.</li><li><strong>Delegated admin roles (least privilege)</strong>: Whenever possible, run bulk tasks with a dedicated Workspace admin role scoped only to the required privileges (User Management, Groups, or Calendar Resources) rather than a Super Admin account.</li><li><strong>Single active Chrome profile</strong>: When running Google Workspace add-ons, use a dedicated Chrome profile signed in to only your admin account to avoid Google&#39;s multi-login session conflicts.</li></ol>
+<aside class="callout" role="note"><p class="callout-title">NOTE</p><p>Need a quick GAM command or Apps Script snippet alongside your Sheets workflow? Try <a href="../ai.html">Workspace Oracle</a>, my AI assistant calibrated specifically for Google Workspace administration.</p></aside>
+<h2 id="summary">Summary</h2>
+<p>Moving routine Google Workspace directory work out of brittle CSV templates and into a structured Google Sheets workflow cuts errors, speeds up onboarding, and leaves an instant per-row audit trail. Start by exporting your live directory, validate duplicates first, run a small pilot batch, and keep your data inside Sheets under your own Workspace OAuth permissions.</p>
+          </div>
+            <ul class="tags mt-md" aria-label="Topics">
+              <li class="tag">Google Workspace</li>
+              <li class="tag">Google Sheets</li>
+              <li class="tag">Admin Console</li>
+              <li class="tag">Bulkyduce</li>
+              <li class="tag">Bulk Management</li>
+            </ul>
+          <aside class="card author-card reveal" aria-label="About the author">
+            <span class="author-avatar author-avatar--lg" aria-hidden="true">AM</span>
+            <div>
+              <p class="author-card-eyebrow">Written by</p>
+              <h2 class="author-card-name">Abhishek Mehta</h2>
+              <p class="author-card-role">Workspace Cloud Architect at Google &middot; Bengaluru, India</p>
+              <p class="author-card-bio">10+ years designing, migrating, automating, and securing Google Workspace for enterprises. Creator of free Marketplace add-ons (<a href="../bulkyduce.html">Bulkyduce</a>, <a href="../user_info.html">User Info</a>, and <a href="../resource_manager.html">Resource Manager</a>) with 630K+ installs.</p>
+              <div class="author-card-links">
+                <a class="btn btn-secondary btn-sm" href="../">About Abhishek</a>
+                <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/abhishek-mehta110" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/abhishek-a-mehta" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </aside>
+
+          <div class="card cta-band mt-lg reveal">
+            <div>
+              <h2 class="cta-band-title">Manage Workspace users &amp; groups right in Google Sheets</h2>
+              <p class="cta-band-text">Try Bulkyduce — my free Google Workspace Marketplace add-on with 600K+ installs and zero data collection.</p>
+            </div>
+            <div class="cta-band-actions">
+              <a class="btn btn-primary" href="../bulkyduce.html">Explore Bulkyduce <svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+              <a class="btn btn-secondary" href="../addons.html">All free add-ons</a>
+            </div>
+          </div>
+
+          <section class="related-section" aria-labelledby="related-title">
+            <h2 class="subhead" id="related-title">More from Abhishek Mehta</h2>
+            <div class="blog-grid mt-sm">
+          <article class="card spotlight post-card accent-green reveal">
+            <span class="card-glow" aria-hidden="true"></span>
+            <div class="post-card-top">
+              <span class="post-category">Enterprise Architecture</span>
+              <div class="post-meta">
+                <time datetime="2026-12-07">Dec 7, 2026</time>
+                <span class="post-meta-dot" aria-hidden="true">&middot;</span>
+                <span>4 min read</span>
+              </div>
+            </div>
+            <h3 class="post-card-title"><a href="replace-paid-workspace-automation-apps-script.html">Replacing Paid Google Workspace Automation Tools with Apps Script</a></h3>
+            <p class="post-excerpt">An enterprise architect&#39;s playbook for replacing third-party Workspace automation tools with Google Apps Script, Admin SDK, and Gmail APIs at scale.</p>
+            <div class="post-card-foot">
+              <a class="post-readmore" href="replace-paid-workspace-automation-apps-script.html">Read article <svg class="icon icon-arrow-right" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+            </div>
+          </article>
+            </div>
+          </section>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="../" aria-label="Abhishek Mehta — home">AM<span class="brand-dot">.</span></a>
+          <p class="footer-tagline">Workspace Cloud Architect — in love with Google Workspace &amp; Cloud Technology.</p>
+          <div class="social">
+            <a class="icon-btn" href="https://www.linkedin.com/in/abhishek-mehta110" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><svg class="icon icon-linkedin icon-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+            <a class="icon-btn" href="https://github.com/abhishek-a-mehta" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><svg class="icon icon-github icon-fill" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+            <a class="icon-btn" href="mailto:abhishekmehta110@gmail.com" aria-label="Email Abhishek"><svg class="icon icon-mail" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></a>
+            <a class="icon-btn" href="../feed.xml" aria-label="RSS Feed"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg></a>
+          </div>
+        </div>
+        <nav class="footer-col" aria-labelledby="footer-site">
+          <h2 class="footer-title" id="footer-site">Site</h2>
+          <ul>
+            <li><a href="../">Home</a></li>
+            <li><a href="./">Blog</a></li>
+            <li><a href="../#experience">Career timeline</a></li>
+            <li><a href="../ai.html">AI Assistant</a></li>
+            <li><a href="../#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-addons">
+          <h2 class="footer-title" id="footer-addons">Add-ons</h2>
+          <ul>
+            <li><a href="../addons.html">All add-ons</a></li>
+            <li><a href="../bulkyduce.html">Bulkyduce</a></li>
+            <li><a href="../user_info.html">User Info</a></li>
+            <li><a href="../resource_manager.html">Resource Manager</a></li>
+          </ul>
+        </nav>
+        <nav class="footer-col" aria-labelledby="footer-help">
+          <h2 class="footer-title" id="footer-help">Help &amp; legal</h2>
+          <ul>
+            <li><a href="../support.html">Support</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Service</a></li>
+            <li><a href="../feed.xml">RSS feed</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; <span data-year>2026</span> Abhishek Mehta. All rights reserved.</p>
+        <p>Bengaluru, India</p>
+      </div>
+    </div>
+  </footer>
+</body>
+
+</html>
