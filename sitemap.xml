@@ -22,11 +22,15 @@
   </url>
   <url>
     <loc>https://mehtaabhishek.in/user_info.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-25</lastmod>
+    <image:image><image:loc>https://mehtaabhishek.in/assets/img/screenshots/user-info-overview.webp</image:loc></image:image>
+    <image:image><image:loc>https://mehtaabhishek.in/assets/img/screenshots/user-info-download-users.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://mehtaabhishek.in/resource_manager.html</loc>
-    <lastmod>2026-11-21</lastmod>
+    <lastmod>2026-11-25</lastmod>
+    <image:image><image:loc>https://mehtaabhishek.in/assets/img/screenshots/resource-manager-overview.webp</image:loc></image:image>
+    <image:image><image:loc>https://mehtaabhishek.in/assets/img/screenshots/resource-manager-resources.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://mehtaabhishek.in/ai.html</loc>

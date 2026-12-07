@@ -56,11 +56,16 @@
         "applicationSubCategory": "Google Workspace add-on",
         "operatingSystem": "Web",
         "installUrl": "https://workspace.google.com/marketplace/app/user_info/331367634987",
+        "screenshot": [
+          "https://mehtaabhishek.in/assets/img/screenshots/user-info-overview.webp",
+          "https://mehtaabhishek.in/assets/img/screenshots/user-info-download-users.webp"
+        ],
         "isAccessibleForFree": true,
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "featureList": [
           "Download Google Workspace users into Google Sheets in two clicks",
-          "Export all organizational fields or only essential data"
+          "Export all organizational fields or only essential data",
+          "List license assignments for all users"
         ],
         "author": {
           "@type": "Person",
@@ -154,8 +159,23 @@
           <div class="prose panel-body">
             <p>A simple task like downloading users from the Google Admin console™ can involve a lot of unnecessary clicks and steps. This Add-on allows you to bypass the console entirely and extract directory data straight into Google Sheets.</p>
             <p>You can choose to download users with all organizational information, or limit the export to specific essential data only. The choice is yours!</p>
+            <p>You can also list the license assigned to every user in your domain — handy for audits, renewals and cost reviews.</p>
           </div>
         </article>
+
+        <section class="mt-lg" id="screenshots" aria-labelledby="screenshots-title">
+          <h2 class="subhead reveal" id="screenshots-title">See User Info in Google Sheets</h2>
+          <div class="shot-grid">
+            <figure class="shot">
+              <img src="assets/img/screenshots/user-info-overview.webp" width="1280" height="800" loading="lazy" decoding="async" alt="User Info overview: download Google Workspace users with essential fields or all information, and list license assignments, in Google Sheets">
+              <figcaption>Download users, export all information or list license assignments.</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="assets/img/screenshots/user-info-download-users.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Google Sheet with Full name, Primary email, Org unit and Status columns after running Extensions › User Info › Download users">
+              <figcaption>Download every user: run <strong>Extensions › User Info › Download users</strong>.</figcaption>
+            </figure>
+          </div>
+        </section>
 
         <div class="grid-2">
           <article class="card reveal">
