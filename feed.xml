@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Abhishek Mehta — Google Workspace Blog</title>
+    <link>https://mehtaabhishek.in/blog/</link>
+    <description>Practical Google Workspace architecture, Apps Script automation, bulk administration, and enterprise security guides by Abhishek Mehta.</description>
+    <language>en-us</language>
+    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <atom:link href="https://mehtaabhishek.in/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How to Bulk Manage Google Workspace Users, Aliases &amp; Groups in Google Sheets</title>
+      <link>https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html</link>
+      <guid isPermaLink="true">https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <author>abhishekmehta110@gmail.com (Abhishek Mehta)</author>
+      <description>A practical admin guide to bulk creating, updating, and auditing Google Workspace users, aliases, and groups directly from Google Sheets without CSV errors.</description>
+      <category>Google Workspace Admin</category>
+      <category>Google Workspace</category>
+      <category>Google Sheets</category>
+      <category>Admin Console</category>
+      <category>Bulkyduce</category>
+      <category>Bulk Management</category>
+    </item>
+    <item>
+      <title>Replacing Paid Google Workspace Automation Tools with Apps Script</title>
+      <link>https://mehtaabhishek.in/blog/replace-paid-workspace-automation-apps-script.html</link>
+      <guid isPermaLink="true">https://mehtaabhishek.in/blog/replace-paid-workspace-automation-apps-script.html</guid>
+      <pubDate>Mon, 07 Dec 2026 09:00:00 GMT</pubDate>
+      <author>abhishekmehta110@gmail.com (Abhishek Mehta)</author>
+      <description>An enterprise architect&apos;s playbook for replacing third-party Workspace automation tools with Google Apps Script, Admin SDK, and Gmail APIs at scale.</description>
+      <category>Enterprise Architecture</category>
+      <category>Google Workspace</category>
+      <category>Apps Script</category>
+      <category>Admin SDK</category>
+      <category>Gmail API</category>
+      <category>Enterprise Automation</category>
+    </item>
+  </channel>
+</rss>
