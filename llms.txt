@@ -27,6 +27,7 @@ Key facts:
 
 <!-- BLOG:LLMS:START -->
 - [Blog](https://mehtaabhishek.in/blog/): Articles on Google Workspace administration, Apps Script automation, enterprise security, and migrations
+- [Google Vault Retention Rules & Holds: Avoiding Enterprise Pitfalls](https://mehtaabhishek.in/blog/google-vault-retention-rules-holds-enterprise-pitfalls.html): An enterprise Workspace architect's guide to Google Vault retention precedence, legal holds, Archived User licensing, and OU pitfalls that cause accidental data loss.
 - [How to Bulk Manage Google Workspace Users, Aliases & Groups in Google Sheets](https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html): A practical admin guide to bulk creating, updating, and auditing Google Workspace users, aliases, and groups directly from Google Sheets without CSV errors.
 - [Replacing Paid Google Workspace Automation Tools with Apps Script](https://mehtaabhishek.in/blog/replace-paid-workspace-automation-apps-script.html): An enterprise architect's playbook for replacing third-party Workspace automation tools with Google Apps Script, Admin SDK, and Gmail APIs at scale.
 <!-- BLOG:LLMS:END -->

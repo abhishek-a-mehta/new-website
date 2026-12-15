@@ -8,7 +8,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://mehtaabhishek.in/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
   </url>
   <url>
     <loc>https://mehtaabhishek.in/addons.html</loc>
@@ -51,7 +51,12 @@
   <!-- BLOG:SITEMAP:START -->
   <url>
     <loc>https://mehtaabhishek.in/blog/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-15</lastmod>
+  </url>
+  <url>
+    <loc>https://mehtaabhishek.in/blog/google-vault-retention-rules-holds-enterprise-pitfalls.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://mehtaabhishek.in/assets/img/og-blog-google-vault-retention-rules-holds-enterprise-pitfalls.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html</loc>

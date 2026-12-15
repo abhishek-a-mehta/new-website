@@ -5,8 +5,22 @@
     <link>https://mehtaabhishek.in/blog/</link>
     <description>Practical Google Workspace architecture, Apps Script automation, bulk administration, and enterprise security guides by Abhishek Mehta.</description>
     <language>en-us</language>
-    <lastBuildDate>Mon, 07 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 09:00:00 GMT</lastBuildDate>
     <atom:link href="https://mehtaabhishek.in/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Google Vault Retention Rules &amp; Holds: Avoiding Enterprise Pitfalls</title>
+      <link>https://mehtaabhishek.in/blog/google-vault-retention-rules-holds-enterprise-pitfalls.html</link>
+      <guid isPermaLink="true">https://mehtaabhishek.in/blog/google-vault-retention-rules-holds-enterprise-pitfalls.html</guid>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+      <author>abhishekmehta110@gmail.com (Abhishek Mehta)</author>
+      <description>An enterprise Workspace architect&apos;s guide to Google Vault retention precedence, legal holds, Archived User licensing, and OU pitfalls that cause accidental data loss.</description>
+      <category>Enterprise Security</category>
+      <category>Google Workspace</category>
+      <category>Google Vault</category>
+      <category>Compliance</category>
+      <category>eDiscovery</category>
+      <category>Enterprise Security</category>
+    </item>
     <item>
       <title>How to Bulk Manage Google Workspace Users, Aliases &amp; Groups in Google Sheets</title>
       <link>https://mehtaabhishek.in/blog/bulk-manage-google-workspace-users-groups-sheets.html</link>
